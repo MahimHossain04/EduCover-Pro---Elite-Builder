@@ -48,7 +48,7 @@ function createStyleTools(id, size, align) {
             </select>
             <input type="number" id="sz-${id}" value="${size}" min="8" max="72" aria-label="${id} font size">
             <input type="color" id="color-${id}" value="#111827" aria-label="${id} text color">
-            <button class="btn-tool active" id="b-${id}" type="button" aria-label="Toggle bold">B</button>
+            <button class="btn-tool" id="b-${id}" type="button" aria-label="Toggle bold">B</button>
             <button class="btn-tool ${align === 'left' ? 'active' : ''}" id="al-${id}-left" type="button" aria-label="Align left">L</button>
             <button class="btn-tool ${align === 'center' ? 'active' : ''}" id="al-${id}-center" type="button" aria-label="Align center">C</button>
             <button class="btn-tool ${align === 'right' ? 'active' : ''}" id="al-${id}-right" type="button" aria-label="Align right">R</button>
