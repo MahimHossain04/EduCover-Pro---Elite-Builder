@@ -43,12 +43,12 @@
                 class="settings-toggle"
                 id="hideSettings"
                 type="button"
-                aria-controls="settingsSidebar"
+                aria-controls="settingsContent"
                 aria-expanded="true"
             >Hide settings</button>
         </header>
 
-        <div class="settings-scroll">
+        <div class="settings-scroll" id="settingsContent">
         <section class="input-card">
             <label for="pageSizeSelect">Page settings</label>
             <div class="settings-grid">
@@ -274,14 +274,6 @@
                     aria-label="Switch to dark mode"
                     aria-pressed="false"
                 >Dark mode</button>
-                <button
-                    class="settings-toggle"
-                    id="showSettings"
-                    type="button"
-                    aria-controls="settingsSidebar"
-                    aria-expanded="false"
-                    hidden
-                >Show settings</button>
             </div>
         </div>
         <div class="scrollable-preview">

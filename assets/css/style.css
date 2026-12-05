@@ -96,24 +96,12 @@ select {
     margin-left: auto;
 }
 
-#showSettings {
+.settings-collapsed #settingsContent {
     display: none;
 }
 
-#showSettings[hidden] {
-    display: none !important;
-}
-
-.settings-collapsed #settingsSidebar {
+.settings-collapsed #downloadPdf {
     display: none;
-}
-
-.settings-collapsed .preview-hint {
-    display: none;
-}
-
-.settings-collapsed #showSettings {
-    display: inline-flex;
 }
 
 .brand-mark {

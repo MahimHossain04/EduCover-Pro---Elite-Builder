@@ -391,13 +391,11 @@ function updateSubmissionMode() {
 }
 
 function setSettingsPanelVisible(isVisible) {
-    const hideButton = document.getElementById('hideSettings');
-    const showButton = document.getElementById('showSettings');
+    const toggleButton = document.getElementById('hideSettings');
     document.body.classList.toggle('settings-collapsed', !isVisible);
-    hideButton.setAttribute('aria-expanded', String(isVisible));
-    showButton.setAttribute('aria-expanded', String(isVisible));
-    showButton.hidden = isVisible;
-    (isVisible ? hideButton : showButton).focus();
+    toggleButton.setAttribute('aria-expanded', String(isVisible));
+    toggleButton.textContent = isVisible ? 'Hide settings' : 'Show settings';
+    toggleButton.focus();
 }
 
 function toggleTheme() {
@@ -476,8 +474,10 @@ document.getElementById('in-sub-dept').addEventListener('input', updateSingleSub
 document.getElementById('include-sub-dept').addEventListener('change', updateSingleSubmission);
 document.getElementById('include-sub-signature').addEventListener('change', updateSingleSubmission);
 document.getElementById('singleSubmissionLayout').addEventListener('change', updateSingleSubmission);
-document.getElementById('hideSettings').addEventListener('click', () => setSettingsPanelVisible(false));
-document.getElementById('showSettings').addEventListener('click', () => setSettingsPanelVisible(true));
+document.getElementById('hideSettings').addEventListener('click', () => {
+    const isVisible = document.getElementById('hideSettings').getAttribute('aria-expanded') === 'true';
+    setSettingsPanelVisible(!isVisible);
+});
 document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 document.getElementById('logoSize').addEventListener('input', event => resizeLogo(event.target.value));
 document.getElementById('gap-label').addEventListener('input', () => applySpacing('label', document.getElementById('out-label-box')));
