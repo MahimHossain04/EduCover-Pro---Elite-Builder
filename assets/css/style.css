@@ -373,6 +373,39 @@ select {
     cursor: pointer;
 }
 
+.gap-control {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 7px;
+    flex: 1 1 100%;
+    width: 100%;
+    color: #475569;
+    font-size: 11px;
+}
+
+.input-card > label.gap-control {
+    display: grid;
+    margin-bottom: 0;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.gap-control input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    accent-color: var(--accent);
+}
+
+.gap-control output {
+    color: #334155;
+    text-align: right;
+}
+
+.standalone-gap {
+    margin-top: 10px;
+}
+
 .btn-tool {
     min-width: 28px;
     height: 29px;
@@ -558,6 +591,7 @@ select {
     padding: 20mm 25mm;
     overflow: hidden;
     background: #fff;
+    color: #111827;
     box-shadow: 0 12px 40px rgba(15, 23, 42, 0.16);
 }
 
@@ -597,6 +631,7 @@ select {
 }
 
 .uni-title {
+    margin-top: calc(0px + var(--extra-gap, 0mm));
     margin-bottom: 6px;
     font-weight: 700;
 }
@@ -606,7 +641,7 @@ select {
 }
 
 .dynamic-line {
-    margin: 3px 0;
+    margin: calc(3px + var(--extra-gap, 0mm)) 0 3px;
     line-height: 1.35;
     overflow-wrap: anywhere;
 }
@@ -617,10 +652,9 @@ select {
 }
 
 .label-on {
-    margin: 22px 0 10px;
+    margin: calc(22px + var(--extra-gap, 0mm)) 0 10px;
     font-size: 17px;
     font-weight: 700;
-    text-decoration: underline;
 }
 
 .sub-info {
@@ -633,7 +667,7 @@ select {
     display: none;
     align-items: baseline;
     gap: 8px;
-    margin: 9px 0;
+    margin: calc(9px + var(--extra-gap, 0mm)) 0 9px;
 }
 
 .submission-row.visible {
@@ -694,7 +728,7 @@ select {
 }
 
 .table-member {
-    margin-top: 15px;
+    margin-top: calc(15px + var(--extra-gap, 0mm));
     border-collapse: collapse;
     table-layout: auto;
 }
@@ -718,7 +752,7 @@ select {
 }
 
 .date-footer {
-    margin-top: 25px;
+    margin-top: calc(25px + var(--extra-gap, 0mm));
     text-align: left;
     font-weight: 700;
 }
@@ -734,8 +768,8 @@ select {
 
 body.pdf-export #page-render {
     width: var(--page-width) !important;
-    height: var(--page-height) !important;
-    min-height: var(--page-height) !important;
+    height: calc(var(--page-height) - 1mm) !important;
+    min-height: 0 !important;
     aspect-ratio: auto !important;
     padding: 20mm 25mm !important;
     overflow: hidden !important;
@@ -821,20 +855,20 @@ body.pdf-export #page-render {
 
     .uni-title,
     .dynamic-line {
-        margin-top: 1px;
+        margin-top: calc(1px + var(--extra-gap, 0mm));
         margin-bottom: 2px;
     }
 
     .label-on {
-        margin: 10px 0 5px;
+        margin: calc(10px + var(--extra-gap, 0mm)) 0 5px;
     }
 
     .sub-info {
-        margin: 12px 0;
+        margin: calc(12px + var(--extra-gap, 0mm)) 0;
     }
 
     .table-member {
-        margin-top: 8px;
+        margin-top: calc(8px + var(--extra-gap, 0mm));
     }
 
     .table-member th,
@@ -963,6 +997,14 @@ body.pdf-export #page-render {
 
 :root[data-theme="dark"] .range-control output {
     color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .gap-control {
+    color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .gap-control output {
+    color: #e2e8f0;
 }
 
 :root[data-theme="dark"] .column-entry button,

@@ -21,12 +21,30 @@ const fieldConfigs = [
     { id: 'date', label: 'Submission date', prefix: '', type: 'date', size: 15, align: 'left', position: 'bottom' }
 ];
 
+function createSpacingControl(id) {
+    return `
+        <label class="gap-control" for="gap-${id}">
+            <span>Space above</span>
+            <input type="range" id="gap-${id}" min="0" max="40" step="1" value="0" aria-label="Space above in millimeters">
+            <output id="gapVal-${id}" for="gap-${id}">0 mm</output>
+        </label>
+    `;
+}
+
 function createStyleTools(id, size, align) {
     return `
         <div class="style-tools" data-style-for="${id}">
             <select id="font-${id}" aria-label="${id} font">
+                <option value="'Times New Roman'" selected>Times New Roman</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Garamond">Garamond</option>
+                <option value="'Palatino Linotype'">Palatino Linotype</option>
+                <option value="Cambria">Cambria</option>
                 <option value="Arial">Arial</option>
-                <option value="'Times New Roman'">Times New Roman</option>
+                <option value="Verdana">Verdana</option>
+                <option value="Tahoma">Tahoma</option>
+                <option value="'Trebuchet MS'">Trebuchet MS</option>
+                <option value="'Courier New'">Courier New</option>
             </select>
             <input type="number" id="sz-${id}" value="${size}" min="8" max="72" aria-label="${id} font size">
             <input type="color" id="color-${id}" value="#111827" aria-label="${id} text color">
@@ -34,6 +52,7 @@ function createStyleTools(id, size, align) {
             <button class="btn-tool ${align === 'left' ? 'active' : ''}" id="al-${id}-left" type="button" aria-label="Align left">L</button>
             <button class="btn-tool ${align === 'center' ? 'active' : ''}" id="al-${id}-center" type="button" aria-label="Align center">C</button>
             <button class="btn-tool ${align === 'right' ? 'active' : ''}" id="al-${id}-right" type="button" aria-label="Align right">R</button>
+            ${createSpacingControl(id)}
         </div>
     `;
 }
@@ -88,6 +107,14 @@ function clearLogo() {
     document.getElementById('logoPreview').classList.remove('has-image');
 }
 
+function applySpacing(id, target) {
+    const control = document.getElementById(`gap-${id}`);
+    if (!control || !target) return;
+    target.style.setProperty('--extra-gap', `${control.value}mm`);
+    const output = document.getElementById(`gapVal-${id}`);
+    if (output) output.value = `${control.value} mm`;
+}
+
 function showLogo(source, statusText) {
     const image = document.getElementById('viewLogo');
     const previewImage = document.getElementById('logoPreviewImage');
@@ -122,6 +149,7 @@ function updateLabelType() {
     const label = isCustom ? customInput.value.trim() : selection;
     target.textContent = label;
     target.classList.toggle('visible', Boolean(label));
+    applySpacing('label', target);
 }
 
 function setAlign(id, align) {
@@ -147,6 +175,7 @@ function updateView(id) {
 
     const dateBox = document.getElementById('out-date-box');
     const row = id === 'teach' ? document.getElementById('row-teach') : null;
+    applySpacing(id, id === 'teach' ? row : id === 'date' ? dateBox : target);
 
     if (id === 'date') {
         dateBox.textContent = value ? `Date of submission: ${value}` : '';
@@ -190,6 +219,7 @@ function updateSingleSubmission() {
         ? (alignValue === 'left' ? 'flex-start' : alignValue === 'right' ? 'flex-end' : 'center')
         : 'flex-start';
     applyTextStyle('me', preview);
+    applySpacing('me', document.getElementById('row-me'));
     updateSubmissionInfoVisibility();
 }
 
@@ -419,7 +449,7 @@ async function downloadPDF() {
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
         jsPDF: { unit: 'mm', format, orientation },
-        pagebreak: { mode: ['avoid-all'] }
+        pagebreak: { mode: ['css'] }
     };
 
     document.body.classList.add('pdf-export');
@@ -449,6 +479,8 @@ document.getElementById('hideSettings').addEventListener('click', () => setSetti
 document.getElementById('showSettings').addEventListener('click', () => setSettingsPanelVisible(true));
 document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 document.getElementById('logoSize').addEventListener('input', event => resizeLogo(event.target.value));
+document.getElementById('gap-label').addEventListener('input', () => applySpacing('label', document.getElementById('out-label-box')));
+document.getElementById('gap-table').addEventListener('input', () => applySpacing('table', document.getElementById('table-render')));
 document.getElementById('logoIn').addEventListener('change', handleLogoUpload);
 document.getElementById('addMember').addEventListener('click', addMember);
 document.getElementById('addColumn').addEventListener('click', addMemberColumn);

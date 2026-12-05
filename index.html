@@ -101,8 +101,16 @@
             </datalist>
             <div class="style-tools" data-style-for="uni">
                 <select id="font-uni" aria-label="University name font">
+                    <option value="'Times New Roman'" selected>Times New Roman</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Garamond">Garamond</option>
+                    <option value="'Palatino Linotype'">Palatino Linotype</option>
+                    <option value="Cambria">Cambria</option>
                     <option value="Arial">Arial</option>
-                    <option value="'Times New Roman'">Times New Roman</option>
+                    <option value="Verdana">Verdana</option>
+                    <option value="Tahoma">Tahoma</option>
+                    <option value="'Trebuchet MS'">Trebuchet MS</option>
+                    <option value="'Courier New'">Courier New</option>
                 </select>
                 <input type="number" id="sz-uni" value="20" min="8" max="72" aria-label="University name font size">
                 <input type="color" id="color-uni" value="#111827" aria-label="University name text color">
@@ -110,6 +118,11 @@
                 <button class="btn-tool" id="al-uni-left" type="button" aria-label="Align left">L</button>
                 <button class="btn-tool active" id="al-uni-center" type="button" aria-label="Align center">C</button>
                 <button class="btn-tool" id="al-uni-right" type="button" aria-label="Align right">R</button>
+                <label class="gap-control" for="gap-uni">
+                    <span>Space above</span>
+                    <input type="range" id="gap-uni" min="0" max="40" step="1" value="0" aria-label="University space above in millimeters">
+                    <output id="gapVal-uni" for="gap-uni">0 mm</output>
+                </label>
             </div>
             <div class="logo-controls">
                 <div class="logo-preview" id="logoPreview" aria-hidden="true">
@@ -145,6 +158,11 @@
                 placeholder="Enter submission type..."
                 hidden
             >
+            <label class="gap-control standalone-gap" for="gap-label">
+                <span>Space above</span>
+                <input type="range" id="gap-label" min="0" max="40" step="1" value="0" aria-label="Submission type space above in millimeters">
+                <output id="gapVal-label" for="gap-label">0 mm</output>
+            </label>
         </section>
 
         <div id="top-fields"></div>
@@ -193,8 +211,16 @@
                 </select>
                 <div class="style-tools" data-style-for="me">
                     <select id="font-me" aria-label="Submitted by font">
+                        <option value="'Times New Roman'" selected>Times New Roman</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Garamond">Garamond</option>
+                        <option value="'Palatino Linotype'">Palatino Linotype</option>
+                        <option value="Cambria">Cambria</option>
                         <option value="Arial">Arial</option>
-                        <option value="'Times New Roman'">Times New Roman</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="'Trebuchet MS'">Trebuchet MS</option>
+                        <option value="'Courier New'">Courier New</option>
                     </select>
                     <input type="number" id="sz-me" value="16" min="8" max="72" aria-label="Submitted by font size">
                     <input type="color" id="color-me" value="#111827" aria-label="Submitted by text color">
@@ -202,6 +228,11 @@
                     <button class="btn-tool" id="al-me-left" type="button" aria-label="Align left">L</button>
                     <button class="btn-tool active" id="al-me-center" type="button" aria-label="Align center">C</button>
                     <button class="btn-tool" id="al-me-right" type="button" aria-label="Align right">R</button>
+                    <label class="gap-control" for="gap-me">
+                        <span>Space above</span>
+                        <input type="range" id="gap-me" min="0" max="40" step="1" value="0" aria-label="Submitted by space above in millimeters">
+                        <output id="gapVal-me" for="gap-me">0 mm</output>
+                    </label>
                 </div>
             </div>
 
@@ -212,6 +243,11 @@
                 </div>
                 <div id="member-headers"></div>
                 <div id="member-inputs"></div>
+                <label class="gap-control standalone-gap" for="gap-table">
+                    <span>Space above</span>
+                    <input type="range" id="gap-table" min="0" max="40" step="1" value="0" aria-label="Group table space above in millimeters">
+                    <output id="gapVal-table" for="gap-table">0 mm</output>
+                </label>
                 <button class="btn-add" id="addMember" type="button">+ Add member</button>
             </div>
         </section>
