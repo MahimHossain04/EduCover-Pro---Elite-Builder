@@ -6,7 +6,7 @@ A web-based professional cover page generator specifically designed for universi
 
 ## 🔗 Live Demo
 
-👉 https://mahimhossain04.github.io/EduCover-Pro---Elite-Builder/
+👉 https://educoverbd.vercel.app/
 
 ---
 
