@@ -1,5 +1,6 @@
 :root {
     color-scheme: light;
+    --surface: #fff;
     --primary: #172b4d;
     --accent: #2878d0;
     --accent-dark: #1d5fa8;
@@ -53,7 +54,7 @@ select {
     gap: 12px;
     padding: 2px 0 16px;
     border-bottom: 1px solid var(--border);
-    background: #fff;
+    background: var(--surface, #fff);
 }
 
 .settings-scroll {
@@ -925,6 +926,7 @@ body.pdf-export #page-render {
 
 :root[data-theme="dark"] {
     color-scheme: dark;
+    --surface: #0f172a;
     --primary: #f1f5f9;
     --bg: #0b1120;
     --muted: #94a3b8;
