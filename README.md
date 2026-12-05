@@ -1,11 +1,32 @@
 # 🎓 EduCover Pro — Elite Builder
 
 A web-based professional cover page generator specifically designed for university lab reports and assignments. Features real-time preview, dynamic input fields, and high-quality PDF export.
+
 ---
 
 ## 🔗 Live Demo
 
 👉 https://mahimhossain04.github.io/EduCover-Pro---Elite-Builder/
+
+---
+
+## 🖼️ Mockup & Quick Guide
+
+![EduCover Pro mockup and quick guide](assets/images/mockup.jpg)
+
+### Quick steps
+
+1. **Hide / Show settings** — Expand the live preview, then reopen the controls any time.
+2. **Page settings** — Choose A4, A3, A5, Letter, Legal, or Tabloid in portrait or landscape.
+3. **University name** — Search the suggestion list or type your own.
+4. **Text style** — Change font, size, color, bold, and alignment.
+5. **Logo** — Upload it and resize it with the slider. SVG gives the sharpest print.
+6. **Submission type** — Pick Lab Report, Assignment, Lab Task, Homework, or Other.
+7. **Academic details** — Enter course name, code, semester, and section.
+8. **Submitted by** — Use Single student (name, ID, optional department and signature) or Group (member table).
+9. **Download PDF** — Export a print-ready PDF in your chosen size and orientation.
+10. **Dark mode** — Switch the interface theme; the cover page stays print-friendly.
+11. **Live preview** — Every change appears instantly.
 
 ---
 
@@ -39,6 +60,8 @@ EduCover Pro - Elite Builder/
 ├── assets/
 │   ├── css/
 │   │   └── style.css       # Professional and responsive styling
+│   ├── images/
+│   │   └── mockup.jpg      # Mockup and quick guide used in this README
 │   └── js/
 │       └── script.js       # Application logic and real-time rendering
 ├── icons/
@@ -46,16 +69,24 @@ EduCover Pro - Elite Builder/
 └── README.md               # Project documentation
 ```
 
+---
+
 ## 🚀 Installation & Usage
-Local Setup
+
+### Local Setup
 
 Clone the repository:
-git clone https://github.com/mahimhossain04/EduCover-Pro---Elite-Builder.git
 
+```bash
+git clone https://github.com/mahimhossain04/EduCover-Pro---Elite-Builder.git
+```
 
 Open the project:
+
+```bash
 cd EduCover-Pro---Elite-Builder
 open index.html
+```
 
 ---
 
@@ -78,15 +109,12 @@ Export a professional, print-ready PDF using the selected page size and orientat
 
 ## 🎯 Use Cases
 
-University lab reports
+- University lab reports
+- Course assignments
+- Academic projects
+- Group submissions
+- Professional academic documentation
 
-Course assignments
-
-Academic projects
-
-Group submissions
-
-Professional academic documentation
 ---
 
 ## 📜 Credits & License
