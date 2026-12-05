@@ -12,7 +12,7 @@ A web-based professional cover page generator specifically designed for universi
 
 ## 🖼️ Mockup & Quick Guide
 
-![EduCover Pro mockup and quick guide](assets/images/mockup.jpg)
+![EduCover Pro mockup and quick guide](assets/images/mockup.svg)
 
 ### Quick steps
 
