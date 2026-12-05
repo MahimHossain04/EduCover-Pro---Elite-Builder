@@ -13,10 +13,10 @@ A web-based professional cover page generator specifically designed for universi
 
 - 🚀 **Real-Time Interactive Preview** — Instantly visualize changes as academic details are entered.
 - 📱 **Fully Responsive Design** — Optimized for Desktop, Tablet, and Mobile devices.
-- 🖼️ **University Branding Support** — Upload institutional logos with adjustable scaling.
-- 🛠️ **Advanced Formatting Controls** — Individual font-size adjustments and bold toggles for each field.
-- 👥 **Dynamic Group Member Management** — Easily add or remove team members for group submissions.
-- 📄 **Professional A4 PDF Export** — Generates high-resolution, print-ready PDFs aligned with academic standards.
+- 🖼️ **University Branding Support** — Search the university suggestions or type a name, then upload its logo. SVG files stay sharp when resized for print.
+- 🛠️ **Advanced Formatting Controls** — Customize fonts, sizes, colors, bolding, and alignment for cover-page text.
+- 👥 **Single or Group Submission** — Include student name and ID, optionally add department and a signature line, or create a group table with customizable columns.
+- 📄 **Flexible PDF Export** — Choose A3, A4, A5, Letter, Legal, or Tabloid in portrait or landscape orientation.
 - 🌐 **Browser Branding** — Includes a custom favicon for a polished and professional web experience.
 
 ---
@@ -61,15 +61,18 @@ open index.html
 
 ## 🧭 How to Use
 
-Upload your university or institution logo and adjust its scale.
+Use **Hide settings** to expand the live preview, and **Show settings** to reopen the controls.
+Use **Dark mode** or **Day mode** beside “Changes appear instantly” in the preview header to switch the interface theme; the cover preview remains print-friendly.
 
-Enter academic details such as course name, course code, semester, and section.
+Search for a university in the suggestion list or type its name. Upload its logo and adjust the size. For the sharpest print output, use an original SVG or high-resolution image rather than enlarging a small icon.
 
-Add student information for group-based assignments or projects.
+Choose a page size and portrait or landscape orientation, then enter academic details such as course name, course code, semester, and section.
 
-Customize font sizes and emphasis according to departmental requirements.
+Choose single-student or group submission. For a group, add members and customize table headings. For a single student, enter a name and ID, optionally include a department or signature line, then choose a stacked or side-by-side layout and customize its font, size, color, bolding, and alignment.
 
-Export a professional, print-ready A4 PDF cover page.
+Select a submission type or choose “Other” to enter a custom type. Customize fonts, sizes, colors, alignment, and emphasis.
+
+Export a professional, print-ready PDF using the selected page size and orientation.
 
 ---
 

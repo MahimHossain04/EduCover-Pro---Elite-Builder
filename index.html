@@ -1,230 +1,288 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <!-- =========================
-         Meta & Title
-    ========================== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
     <title>EduCover Pro - Elite Builder</title>
-
-    <!-- =========================
-         Fonts & Icons
-    ========================== -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     >
     <link rel="icon" type="image/x-icon" href="icons/icon.ico">
-
-    <!-- =========================
-         Styles & Scripts
-    ========================== -->
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 
 <body>
-
-    <!-- =========================
-         Sidebar / Controls
-    ========================== -->
-    <aside class="sidebar">
-
-        <h2>EduCover Pro</h2>
-
-        <!-- Page Settings -->
-        <div class="input-card">
-            <label>Page Settings</label>
-            <select
-                id="pageSizeSelect"
-                class="select-input"
-                onchange="changePageSize(this.value)"
-            >
-                <option value="a4">A4 Standard</option>
-                <option value="letter">Letter</option>
-                <option value="legal">Legal</option>
-            </select>
-        </div>
-
-        <!-- Logo Upload -->
-        <div class="input-card">
-            <label>Upload Logo</label>
-            <input type="file" id="logoIn" accept="image/*">
-
-            <div class="style-tools">
-                Scale:
-                <input
-                    type="range"
-                    id="logoSize"
-                    min="50"
-                    max="250"
-                    value="110"
-                    oninput="resizeLogo(this.value)"
-                >
-                <span id="sizeVal">110px</span>
+    <aside class="sidebar" id="settingsSidebar">
+        <header class="app-header">
+            <div class="brand-mark" aria-hidden="true">E</div>
+            <div>
+                <h1>EduCover Pro</h1>
+                <p>Build a polished cover page</p>
             </div>
-        </div>
+            <button
+                class="settings-toggle"
+                id="hideSettings"
+                type="button"
+                aria-controls="settingsSidebar"
+                aria-expanded="true"
+            >Hide settings</button>
+        </header>
 
-        <!-- University Name -->
-        <div class="input-card">
-            <label>University Name</label>
+        <section class="input-card">
+            <label for="pageSizeSelect">Page settings</label>
+            <div class="settings-grid">
+                <select id="pageSizeSelect" class="select-input" aria-label="Page size">
+                    <option value="a4">A4</option>
+                    <option value="a3">A3</option>
+                    <option value="a5">A5</option>
+                    <option value="letter">Letter</option>
+                    <option value="legal">Legal</option>
+                    <option value="tabloid">Tabloid</option>
+                </select>
+                <select id="pageOrientation" class="select-input" aria-label="Page orientation">
+                    <option value="portrait">Portrait</option>
+                    <option value="landscape">Landscape</option>
+                </select>
+            </div>
+        </section>
 
+        <section class="input-card">
+            <label for="in-uni">University</label>
             <input
-                type="text"
+                type="search"
                 id="in-uni"
                 class="text-input"
-                placeholder="Type University Name..."
-                oninput="updateView('uni')"
+                list="universityNames"
+                placeholder="Search or type university name..."
+                autocomplete="off"
+                aria-label="Search or type university name"
             >
-
-            <div class="style-tools">
-                <select id="font-uni" onchange="updateView('uni')">
+            <datalist id="universityNames">
+                <option value="Ahsanullah University of Science and Technology"></option>
+                <option value="American International University-Bangladesh"></option>
+                <option value="Asian University for Women"></option>
+                <option value="Bangladesh University of Business and Technology"></option>
+                <option value="BRAC University"></option>
+                <option value="Daffodil International University"></option>
+                <option value="East West University"></option>
+                <option value="Green University of Bangladesh"></option>
+                <option value="Independent University, Bangladesh"></option>
+                <option value="International Islamic University Chittagong"></option>
+                <option value="International University of Business Agriculture and Technology"></option>
+                <option value="North South University"></option>
+                <option value="Southeast University"></option>
+                <option value="Stamford University Bangladesh"></option>
+                <option value="State University of Bangladesh"></option>
+                <option value="United International University"></option>
+                <option value="University of Asia Pacific"></option>
+                <option value="University of Liberal Arts Bangladesh"></option>
+                <option value="Uttara University"></option>
+                <option value="World University of Bangladesh"></option>
+            </datalist>
+            <div class="style-tools" data-style-for="uni">
+                <select id="font-uni" aria-label="University name font">
                     <option value="Arial">Arial</option>
-                    <option value="'Times New Roman'">TNR</option>
+                    <option value="'Times New Roman'">Times New Roman</option>
                 </select>
-
-                <input
-                    type="number"
-                    id="sz-uni"
-                    value="20"
-                    oninput="updateView('uni')"
-                    style="width:45px;"
-                >
-
-                <button
-                    class="btn-tool active"
-                    id="b-uni"
-                    onclick="toggleS('uni','b')"
-                >B</button>
-
-                <button
-                    class="btn-tool"
-                    id="al-uni-left"
-                    onclick="setAlign('uni','left')"
-                >L</button>
-
-                <button
-                    class="btn-tool active"
-                    id="al-uni-center"
-                    onclick="setAlign('uni','center')"
-                >C</button>
-
-                <button
-                    class="btn-tool"
-                    id="al-uni-right"
-                    onclick="setAlign('uni','right')"
-                >R</button>
+                <input type="number" id="sz-uni" value="20" min="8" max="72" aria-label="University name font size">
+                <input type="color" id="color-uni" value="#111827" aria-label="University name text color">
+                <button class="btn-tool active" id="b-uni" type="button" aria-label="Toggle bold">B</button>
+                <button class="btn-tool" id="al-uni-left" type="button" aria-label="Align left">L</button>
+                <button class="btn-tool active" id="al-uni-center" type="button" aria-label="Align center">C</button>
+                <button class="btn-tool" id="al-uni-right" type="button" aria-label="Align right">R</button>
             </div>
-        </div>
+            <div class="logo-controls">
+                <div class="logo-preview" id="logoPreview" aria-hidden="true">
+                    <img id="logoPreviewImage" alt="">
+                </div>
+                <div class="logo-upload">
+                    <label class="file-label" for="logoIn">Upload logo</label>
+                    <input type="file" id="logoIn" accept="image/*">
+                </div>
+                <p id="logoStatus" class="logo-status">Upload your university logo to show it on the cover page.</p>
+                <label class="range-control" for="logoSize">
+                    <span>Logo size</span>
+                    <input type="range" id="logoSize" min="40" max="250" value="110">
+                    <output id="sizeVal" for="logoSize">110px</output>
+                </label>
+            </div>
+        </section>
 
-        <!-- Auto Generated Top Fields -->
-        <div id="top-fields"></div>
-
-        <!-- Submission Type -->
-        <div class="input-card">
-            <label>Submission Type (Header)</label>
-
-            <select
-                id="in-label-type"
-                class="select-input"
-                onchange="updateLabelType()"
-            >
-                <option value="">-- Select Type --</option>
+        <section class="input-card">
+            <label for="in-label-type">Submission type</label>
+            <select id="in-label-type" class="select-input">
+                <option value="">Select submission type</option>
                 <option value="LAB REPORT ON:">Lab Report</option>
                 <option value="ASSIGNMENT ON:">Assignment</option>
                 <option value="LAB TASK ON:">Lab Task</option>
                 <option value="HOMEWORK ON:">Homework</option>
+                <option value="other">Other</option>
             </select>
-        </div>
+            <input
+                type="text"
+                id="custom-label-type"
+                class="text-input conditional-input"
+                placeholder="Enter submission type..."
+                hidden
+            >
+        </section>
 
-        <!-- Auto Generated Bottom Fields -->
+        <div id="top-fields"></div>
         <div id="bottom-fields"></div>
 
-        <!-- Group Members -->
-        <div class="input-card">
-            <label>Group Members</label>
+        <section class="input-card">
+            <label for="submissionMode">Submitted by</label>
+            <select id="submissionMode" class="select-input">
+                <option value="single">Single student</option>
+                <option value="group">Group / table</option>
+            </select>
 
-            <div id="member-inputs"></div>
+            <div id="single-submission-fields">
+                <div class="single-fields-grid">
+                    <label class="single-field">
+                        <span>Student name</span>
+                        <input type="text" id="in-me" class="text-input" placeholder="Enter student name">
+                    </label>
+                    <label class="single-field">
+                        <span>Student ID</span>
+                        <input type="text" id="in-student-id" class="text-input" placeholder="Enter student ID">
+                    </label>
+                </div>
+                <div class="optional-submission-fields">
+                    <label class="optional-field-toggle">
+                        <input type="checkbox" id="include-sub-dept">
+                        <span>Add department</span>
+                    </label>
+                    <label class="optional-field-toggle">
+                        <input type="checkbox" id="include-sub-signature">
+                        <span>Add signature line</span>
+                    </label>
+                </div>
+                <input
+                    type="text"
+                    id="in-sub-dept"
+                    class="text-input conditional-input"
+                    placeholder="Enter department"
+                    aria-label="Student department"
+                    hidden
+                >
+                <label class="single-layout-control" for="singleSubmissionLayout">Arrange details</label>
+                <select id="singleSubmissionLayout" class="select-input">
+                    <option value="vertical">Stacked (top to bottom)</option>
+                    <option value="horizontal">Side by side</option>
+                </select>
+                <div class="style-tools" data-style-for="me">
+                    <select id="font-me" aria-label="Submitted by font">
+                        <option value="Arial">Arial</option>
+                        <option value="'Times New Roman'">Times New Roman</option>
+                    </select>
+                    <input type="number" id="sz-me" value="16" min="8" max="72" aria-label="Submitted by font size">
+                    <input type="color" id="color-me" value="#111827" aria-label="Submitted by text color">
+                    <button class="btn-tool active" id="b-me" type="button" aria-label="Toggle bold">B</button>
+                    <button class="btn-tool" id="al-me-left" type="button" aria-label="Align left">L</button>
+                    <button class="btn-tool active" id="al-me-center" type="button" aria-label="Align center">C</button>
+                    <button class="btn-tool" id="al-me-right" type="button" aria-label="Align right">R</button>
+                </div>
+            </div>
 
-            <button class="btn-add" onclick="addMember()">
-                + Add Member
-            </button>
-        </div>
+            <div id="group-submission-fields" hidden>
+                <div class="column-heading">
+                    <span>Table columns</span>
+                    <button class="btn-add-column" id="addColumn" type="button">+ Add column</button>
+                </div>
+                <div id="member-headers"></div>
+                <div id="member-inputs"></div>
+                <button class="btn-add" id="addMember" type="button">+ Add member</button>
+            </div>
+        </section>
 
-        <!-- Download -->
-        <button class="btn-dl" onclick="downloadPDF()">
-            Generate & Download PDF
+        <button class="btn-dl" id="downloadPdf" type="button">
+            <span>Generate &amp; download PDF</span>
         </button>
-
     </aside>
 
-    <!-- =========================
-         Preview Pane
-    ========================== -->
     <main class="preview-pane">
-
+        <div class="preview-heading">
+            <div>
+                <span class="preview-eyebrow">LIVE PREVIEW</span>
+                <h2>Your cover page</h2>
+            </div>
+            <div class="preview-actions">
+                <span class="preview-hint">Changes appear instantly</span>
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                    aria-pressed="false"
+                >Dark mode</button>
+                <button
+                    class="settings-toggle"
+                    id="showSettings"
+                    type="button"
+                    aria-controls="settingsSidebar"
+                    aria-expanded="false"
+                    hidden
+                >Show settings</button>
+            </div>
+        </div>
         <div class="scrollable-preview">
             <div id="page-render">
-
                 <div id="out-logo-box" class="logo-area">
-                    <img id="viewLogo">
+                    <img id="viewLogo" alt="University logo">
                 </div>
-
                 <div id="out-uni" class="uni-title"></div>
-                <div id="out-uni" class="uni-title"></div>
-                <div id="out-dept" class="dynamic-line"></div> <div id="out-sem" class="dynamic-line"></div>
+                <div id="out-dept" class="dynamic-line"></div>
                 <div id="out-sem" class="dynamic-line"></div>
                 <div id="spacer-sem"></div>
                 <div id="out-code" class="dynamic-line"></div>
                 <div id="out-course" class="dynamic-line"></div>
                 <div id="out-sec" class="dynamic-line"></div>
                 <div id="out-grp" class="dynamic-line"></div>
-
                 <div id="out-label-box" class="label-on"></div>
                 <div id="out-top" class="dynamic-line"></div>
 
-                <!-- Submission Info -->
                 <div id="out-sub-info" class="sub-info">
-                    <div id="row-teach">
-                        Supervised By:
+                    <div id="row-teach" class="submission-row">
+                        <strong>Supervised by:</strong>
                         <span id="out-teach"></span>
                     </div>
-
-                    <div id="row-me">
-                        Submitted By:
-                        <span id="out-me"></span>
+                    <div id="row-me" class="submission-row">
+                        <strong>Submitted by:</strong>
+                        <div id="single-submission-preview" class="single-submission-preview">
+                            <div id="single-name-item" class="single-submission-item" hidden>
+                                <span class="single-submission-label">Name:</span>
+                                <span id="out-me"></span>
+                            </div>
+                            <div id="single-id-item" class="single-submission-item" hidden>
+                                <span class="single-submission-label">ID:</span>
+                                <span id="out-student-id"></span>
+                            </div>
+                            <div id="single-dept-item" class="single-submission-item" hidden>
+                                <span class="single-submission-label">Department:</span>
+                                <span id="out-sub-dept"></span>
+                            </div>
+                            <div id="single-signature-item" class="single-submission-item" hidden>
+                                <span class="single-submission-label">Signature:</span>
+                                <span class="signature-line" aria-hidden="true"></span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Member Table -->
                 <table id="table-render" class="table-member">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>ID</th>
-                        </tr>
-                    </thead>
+                    <thead><tr id="member-head-row"></tr></thead>
                     <tbody id="member-body"></tbody>
                 </table>
-
-                <!-- Date -->
                 <div id="out-date-box" class="date-footer"></div>
-
             </div>
         </div>
-
-        <!-- Footer -->
-        <div class="display-footer">
-            © 2026 Mahim Hossain. All rights reserved.
-        </div>
-
+        <footer class="display-footer">EduCover Pro · Academic cover page builder</footer>
     </main>
 
-    <!-- =========================
-         Scripts
-    ========================== -->
     <script src="assets/js/script.js"></script>
-
 </body>
 </html>
