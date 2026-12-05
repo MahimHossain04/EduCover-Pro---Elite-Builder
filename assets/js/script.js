@@ -10,6 +10,7 @@ const pageSizes = {
 const fieldConfigs = [
     { id: 'uni', label: 'University name', prefix: '', size: 20, align: 'center', position: 'top' },
     { id: 'me', label: 'Submitted by', prefix: '', size: 16, align: 'center', position: 'bottom' },
+    { id: 'faculty', label: 'Faculty', prefix: 'Faculty of ', size: 18, align: 'center', position: 'top' },
     { id: 'dept', label: 'Department', prefix: 'Department of ', size: 18, align: 'center', position: 'top' },
     { id: 'sem', label: 'Semester', prefix: 'Semester: ', size: 18, align: 'center', position: 'top' },
     { id: 'code', label: 'Course code', prefix: 'Course Code: ', size: 18, align: 'center', position: 'top' },
