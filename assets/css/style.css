@@ -41,7 +41,7 @@ select {
     gap: 14px;
     width: 390px;
     padding: 22px;
-    overflow-y: auto;
+    overflow: hidden;
     background: #fff;
     border-right: 1px solid var(--border);
     box-shadow: 8px 0 24px rgba(15, 23, 42, 0.04);
@@ -53,6 +53,17 @@ select {
     gap: 12px;
     padding: 2px 0 16px;
     border-bottom: 1px solid var(--border);
+    background: #fff;
+}
+
+.settings-scroll {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
 }
 
 .settings-toggle {
@@ -163,7 +174,7 @@ select {
     background: #eff6ff;
     color: var(--accent-dark);
     cursor: pointer;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
 }
 
@@ -562,7 +573,7 @@ select {
 
 .preview-eyebrow {
     color: var(--accent);
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.2px;
 }
@@ -769,8 +780,14 @@ select {
     border-top: 1px solid #e1e7ef;
     background: #fff;
     color: #64748b;
-    font-size: 10px;
+    font-size: 9px;
     text-align: center;
+}
+
+.display-footer small {
+    display: block;
+    margin-top: 2px;
+    font-size: 8px;
 }
 
 body.pdf-export #page-render {
@@ -812,6 +829,11 @@ body.pdf-export #page-render {
         border-right: 0;
         border-bottom: 1px solid var(--border);
         box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .settings-scroll {
+        flex: 0 0 auto;
+        overflow: visible;
     }
 
     .btn-dl {
